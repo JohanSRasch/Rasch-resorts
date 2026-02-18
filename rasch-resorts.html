@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasch Resorts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --snow: #f4f0eb;
+      --bark: #2c1f14;
+      --pine: #2d4a2d;
+      --frost: #b8cdd6;
+      --ember: #c0622a;
+      --mist: rgba(244,240,235,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bark);
+      color: var(--snow);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(20,14,8,0.45) 0%, rgba(20,14,8,0.2) 50%, rgba(20,14,8,0.85) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Beiarn_valley.jpg/1920px-Beiarn_valley.jpg') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: subtleZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      letter-spacing: 0.35em;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--frost);
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--snow);
+    }
+
+    .hero h1 span {
+      color: var(--ember);
+    }
+
+    .hero-sub {
+      margin-top: 1.4rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--frost);
+      letter-spacing: 0.05em;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--frost);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: bounceDown 2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .scroll-hint svg { width: 20px; opacity: 0.6; }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(20,14,8,0.3);
+      border-bottom: 1px solid rgba(244,240,235,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--snow);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--ember); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--frost);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--snow); }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(244,240,235,0.75);
+      max-width: 640px;
+    }
+
+    /* ── ABOUT ── */
+    #om {
+      background: linear-gradient(135deg, #1a1109 0%, #2c1f14 100%);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .about-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .about-img:hover img { transform: scale(1.04); }
+
+    .about-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(244,240,235,0.12);
+      pointer-events: none;
+    }
+
+    /* ── EIENDOMMEN ── */
+    #eiendommen {
+      background: #1a1109;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .property-card {
+      background: var(--mist);
+      border: 1px solid rgba(244,240,235,0.08);
+      border-radius: 2px;
+      padding: 2rem 1.75rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .property-card:hover {
+      border-color: var(--ember);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(244,240,235,0.6);
+    }
+
+    /* ── AKTIVITETER ── */
+    #aktiviteter {
+      background: linear-gradient(180deg, #1a1109 0%, #0e0c07 100%);
+    }
+
+    .activities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .activity-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--ember);
+      opacity: 0.5;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .activity-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .activity-text p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(244,240,235,0.6);
+    }
+
+    /* ── PHOTO GALLERY ── */
+    #galleri {
+      background: #0e0c07;
+      padding-bottom: 4rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 8px;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: 1 / 7; grid-row: 1; }
+    .gallery-item:nth-child(2) { grid-column: 7 / 10; grid-row: 1; }
+    .gallery-item:nth-child(3) { grid-column: 10 / 13; grid-row: 1; }
+    .gallery-item:nth-child(4) { grid-column: 1 / 5; grid-row: 2; }
+    .gallery-item:nth-child(5) { grid-column: 5 / 9; grid-row: 2; }
+    .gallery-item:nth-child(6) { grid-column: 9 / 13; grid-row: 2; }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+      filter: saturate(0.9) brightness(0.85);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.1) brightness(1);
+    }
+
+    /* ── FAMILIE ── */
+    #familie {
+      background: linear-gradient(135deg, #2c1f14 0%, #1a1109 100%);
+      text-align: center;
+    }
+
+    #familie .section-body {
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--ember);
+      margin: 2rem auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0805;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--snow);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--ember); }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(244,240,235,0.3);
+      margin-bottom: 2rem;
+    }
+
+    .footer-location {
+      font-size: 0.85rem;
+      color: rgba(244,240,235,0.4);
+    }
+
+    /* ── FADE IN ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 200px);
+      }
+      .gallery-item { grid-column: auto !important; grid-row: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#"><span>R</span>asch Resorts</a>
+    <ul class="nav-links">
+      <li><a href="#om">Om oss</a></li>
+      <li><a href="#eiendommen">Eiendommen</a></li>
+      <li><a href="#aktiviteter">Aktiviteter</a></li>
+      <li><a href="#galleri">Galleri</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Beiarn, Nordland</p>
+      <h1>Rasch<br><span>Resorts</span></h1>
+      <p class="hero-sub">Familie · Friluftsliv · Fjell</p>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- OM OSS -->
+  <section id="om">
+    <div class="container">
+      <div class="about-grid reveal">
+        <div>
+          <p class="section-label">Vår historie</p>
+          <h2 class="section-title">Et fristed i Beiarn-dalen</h2>
+          <p class="section-body">
+            Rasch Resorts er familiestedet som tilhører tre generasjoner. 
+            Vår familie, brors familie og foreldre deler et unikt paradis i Beiarn — 
+            omgitt av fjell, skog og ren natur. Her koser vi oss gjennom alle årstider, 
+            men særlig om vinteren når snøen legger seg over dalen.
+          </p>
+        </div>
+        <div class="about-img">
+          <img 
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Beiarn_1.jpg/1280px-Beiarn_1.jpg"
+            alt="Beiarn-dalen"
+            onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800'"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EIENDOMMEN -->
+  <section id="eiendommen">
+    <div class="container">
+      <p class="section-label reveal">Hva vi har</p>
+      <h2 class="section-title reveal">Eiendommen</h2>
+      <div class="property-grid">
+        <div class="property-card reveal">
+          <div class="card-icon">🏠</div>
+          <h3 class="card-title">Hvitt hus</h3>
+          <p class="card-desc">Familiens hjertepunkt — det hvite huset gir god plass til alle tre familiene og er base for alle eventyr.</p>
+        </div>
+        <div class="property-card reveal">
+          <div class="card-icon">🛖</div>
+          <h3 class="card-title">Hvit hytte</h3>
+          <p class="card-desc">Den hvite hytta er det perfekte fristed for ro og avslapning etter en lang dag i fjellet.</p>
+        </div>
+        <div class="property-card reveal">
+          <div class="card-icon">🏚️</div>
+          <h3 class="card-title">To garasjer</h3>
+          <p class="card-desc">En stor og en liten garasje gir god plass til kjøretøy, utstyr og alt som trengs for friluftslivet.</p>
+        </div>
+        <div class="property-card reveal">
+          <div class="card-icon">🌲</div>
+          <h3 class="card-title">Gapahuk</h3>
+          <p class="card-desc">Vår gapahuk er samlingsstedet for bål og kos — intet er bedre enn varmen fra et bål under åpen himmel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKTIVITETER -->
+  <section id="aktiviteter">
+    <div class="container">
+      <p class="section-label reveal">Det vi elsker</p>
+      <h2 class="section-title reveal">Aktiviteter</h2>
+      <div class="activities-list">
+        <div class="activity-item reveal">
+          <span class="activity-number">01</span>
+          <div class="activity-text">
+            <h3>Snøskuter</h3>
+            <p>Med to snøskutere utforsker vi de vidstrakte fjellplatåene og dalene rundt Beiarn. Fart og frihet i norsk vinterprakt.</p>
+          </div>
+        </div>
+        <div class="activity-item reveal">
+          <span class="activity-number">02</span>
+          <div class="activity-text">
+            <h3>ATV</h3>
+            <p>Vår ATV tar oss ut i terrenget uansett årstid — langs stier, gjennom skog og over bekker.</p>
+          </div>
+        </div>
+        <div class="activity-item reveal">
+          <span class="activity-number">03</span>
+          <div class="activity-text">
+            <h3>Skikjøring</h3>
+            <p>Beiarn byr på nydelige løyper og fjellandskap. Vi tar oss opp toppene og nyter lange nedkjøringer.</p>
+          </div>
+        </div>
+        <div class="activity-item reveal">
+          <span class="activity-number">04</span>
+          <div class="activity-text">
+            <h3>Felle trær</h3>
+            <p>Med motorsagen i gang jobber vi sammen om skogen — fellingen er en del av tradisjonen og gir ved til varme vinterkvelder.</p>
+          </div>
+        </div>
+        <div class="activity-item reveal">
+          <span class="activity-number">05</span>
+          <div class="activity-text">
+            <h3>Bål & kos</h3>
+            <p>Kveldene rundes alltid av med samvær rundt bålet i gapahuken. Familien samlet, snakk, latter og varme flammer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERI -->
+  <section id="galleri">
+    <div class="container">
+      <p class="section-label reveal">Naturen rundt oss</p>
+      <h2 class="section-title reveal">Galleri</h2>
+    </div>
+    <div class="gallery-grid" style="max-width:1400px; margin: 3rem auto 0; padding: 0 2rem;">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900" alt="Vinterfjellet">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1551582045-6ec9c11d8697?w=600" alt="Snødekket skog">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1484318571209-661cf29a69c3?w=600" alt="Norsk vinter">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1478827536114-da961b7f86d2?w=700" alt="Bål">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700" alt="Fjelltopp">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=700" alt="Skitur">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILIE -->
+  <section id="familie">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Hvem vi er</p>
+        <h2 class="section-title">Familien Rasch</h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          Rasch Resorts eies og drives av familien — vår nærmeste familie, brors familie og foreldrene våre. 
+          Sammen har vi skapt et sted som er mer enn bare eiendom; det er minner, tradisjoner og kjærlighet 
+          til den norske naturen. Beiarn er vårt andre hjem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>R</span>asch Resorts</div>
+    <p class="footer-sub">Beiarn · Nordland · Norge</p>
+    <p class="footer-location">© Familien Rasch · Alle rettigheter forbeholdt</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
